@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Lucille et la déesse du réveil</title>
+  <link rel="icon" href="assets/images/icone-192.png">
+  <!-- Ouvert depuis l'écran d'accueil, le jeu prend tout l'écran : seul moyen sur iPhone (22/12/2026). -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/images/icone-180.png">
+  <meta name="apple-mobile-web-app-title" content="Lucille">
+  <meta name="theme-color" content="#0e0a1c">
+  <style>
+    @font-face {
+      font-family: 'PixelifySans';
+      src: url('assets/polices/PixelifySans.ttf') format('truetype');
+      font-weight: 400 700;
+      font-display: block;
+    }
+    html, body { margin: 0; padding: 0; height: 100%; background: #0e0a1c; overflow: hidden; }
+    body { touch-action: none; -webkit-user-select: none; user-select: none; }
+    #jeu { position: fixed; inset: 0; }
+    #jeu canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+    #portrait {
+      display: none; position: fixed; inset: 0; z-index: 10;
+      align-items: center; justify-content: center; text-align: center;
+      background: #0e0a1c; color: #f4e1d2;
+      font: 18px/1.8 'PixelifySans', monospace; padding: 24px;
+    }
+    @media (orientation: portrait) and (max-width: 900px) { #portrait { display: flex; } }
+    /* La photo du cadeau, posée sur le canevas à la victoire (js/ui/evenement.js). */
+    #photo-cadeau {
+      position: fixed; z-index: 5; pointer-events: none; box-sizing: border-box;
+      object-fit: cover; background: #fff; border: 3px solid #ffe066; border-radius: 8px;
+      transform: translate(-50%, -50%) scale(0);
+      animation: lueur-cadeau 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes lueur-cadeau {
+      from { box-shadow: 0 0 0 2px #5a1020, 0 0 18px 4px rgba(255, 224, 102, 0.55); }
+      to   { box-shadow: 0 0 0 2px #5a1020, 0 0 40px 14px rgba(255, 224, 102, 0.95); }
+    }
+    /* Force le chargement de la police avant le démarrage du jeu. */
+    #amorce { position: absolute; left: -1000px; top: -1000px; font-family: 'PixelifySans', monospace; }
+  </style>
+</head>
+<body>
+  <div id="jeu"></div>
+  <div id="portrait">Tourne ton téléphone, Lucille.</div>
+  <div id="amorce">Lucille</div>
+
+  <script src="lib/phaser.min.js"></script>
+  <script src="js/plein-ecran.js"></script>
+  <script src="js/textes.js"></script>
+  <script src="js/pixels.js"></script>
+  <script src="js/graphismes.js"></script>
+  <script src="js/effets.js"></script>
+  <script src="js/sol.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sauvegarde.js"></script>
+  <script src="js/ui/commandes.js"></script>
+  <script src="js/ui/barre-de-vie.js"></script>
+  <script src="js/ui/carte.js"></script>
+  <script src="js/ui/evenement.js"></script>
+  <script src="js/entites/lucille-dessin.js"></script>
+  <script src="js/entites/lucille.js"></script>
+  <script src="js/entites/rue-dessin.js"></script>
+  <script src="js/entites/oiseaux-dessin.js"></script>
+  <script src="js/entites/ennemi.js"></script>
+  <script src="js/entites/reveil-sauteur.js"></script>
+  <script src="js/entites/rayon-de-soleil.js"></script>
+  <script src="js/entites/projectiles.js"></script>
+  <script src="js/entites/ennemis-niveau2.js"></script>
+  <script src="js/entites/ennemis-niveau3.js"></script>
+  <script src="js/entites/bebe.js"></script>
+  <script src="js/entites/ennemis-niveau4.js"></script>
+  <script src="js/entites/eos-dessin.js"></script>
+  <script src="js/entites/eos.js"></script>
+  <script src="js/entites/morphee.js"></script>
+  <script src="js/scenes/niveau.js"></script>
+  <script src="js/scenes/titre.js"></script>
+  <script src="js/scenes/tutoriel.js"></script>
+  <script src="js/scenes/niveau1.js"></script>
+  <script src="js/scenes/niveau2.js"></script>
+  <script src="js/scenes/niveau3.js"></script>
+  <script src="js/scenes/niveau4.js"></script>
+  <script src="js/scenes/boss.js"></script>
+  <script src="js/scenes/fin.js"></script>
+  <script src="js/scenes/test.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
